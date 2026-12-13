@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>智联物界 · 强国新质（手机扫码互动端）</title>
+  <link rel="stylesheet" href="assets/mobile.css" />
+</head>
+<body>
+  <!-- 类小程序深海红蓝沉浸式顶栏 -->
+  <header class="mp-header">
+    <div class="mp-ribbon"><span></span><i></i></div>
+    <div class="mp-top-row">
+      <div>
+        <div class="mp-kicker">人民日报主线 · 中国式现代化 × 具身智能</div>
+        <h1 class="mp-title">智联物界 · 掌上互动沙盘</h1>
+      </div>
+      <span class="mp-live-chip" id="mpLiveChip">● 独立运行</span>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    <!-- TAB 1：掌上遥控 + 迷你物理仿真 -->
+    <section class="mp-panel active" id="mp-sim">
+      <div class="mp-card mp-dark-stage">
+        <div class="mp-card-top">
+          <span class="mp-badge-red" id="mpTheoryBadge">新质生产力</span>
+          <span class="mp-status" id="mpSimStatus">点选下方场景或投放障碍测试</span>
+        </div>
+        <div class="mp-canvas-wrap">
+          <canvas id="mpSimCanvas" width="360" height="230"></canvas>
+        </div>
+        <div class="mp-action-grid">
+          <button class="mp-btn mp-btn-red" id="mpBtnDisturb">⚡ 注入突发干扰</button>
+          <button class="mp-btn mp-btn-cyan" id="mpBtnLegacy">🔀 对比传统刚性机</button>
+        </div>
+      </div>
+
+      <div class="mp-section-title">切换四大中国式现代化实景（同步点亮北邮科研）</div>
+      <div class="mp-sc-grid" id="mpScGrid"></div>
+
+      <div class="mp-card mp-bupt-card">
+        <div class="mp-bupt-kicker">🎓 北邮特色科研支撑</div>
+        <h3 class="mp-bupt-title" id="mpLabTitle"></h3>
+        <p class="mp-bupt-desc" id="mpLabDetail"></p>
+        <div class="mp-bupt-ch"><strong>⚖️ 攻关方向：</strong><span id="mpLabChallenge"></span></div>
+      </div>
+    </section>
+
+    <!-- TAB 2：大拇指滑动算清降本与ROI账 -->
+    <section class="mp-panel" id="mp-roi">
+      <div class="mp-card mp-roi-hero">
+        <div class="mp-roi-pair">
+          <div>
+            <span>推演单台整机成本</span>
+            <strong id="mpCostVal">¥ 21.8 万</strong>
+            <em id="mpCostDrop">较海外低约 42%</em>
+          </div>
+          <div class="mp-roi-div"></div>
+          <div>
+            <span>工业产线回本周期</span>
+            <strong class="text-cyan" id="mpRoiVal">1.9 年</strong>
+            <em id="mpGenVal">泛化成功率 81%</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="mp-card">
+        <div class="mp-preset-row">
+          <button class="mp-pre-btn" data-pre="2025">2025现状</button>
+          <button class="mp-pre-btn active" data-pre="2026">2026起跳</button>
+          <button class="mp-pre-btn" data-pre="2030">2030可控</button>
+        </div>
+
+        <div class="mp-slider-box">
+          <div class="mp-sl-row"><span>核心部件国产化率</span><strong id="mpLblLocal">62%</strong></div>
+          <input type="range" id="mpSlLocal" min="45" max="95" value="62" class="mp-range" />
+        </div>
+        <div class="mp-slider-box">
+          <div class="mp-sl-row"><span>国内年量产交付规模</span><strong id="mpLblVol">10 万台</strong></div>
+          <input type="range" id="mpSlVol" min="1" max="50" value="10" class="mp-range mp-range-teal" />
+        </div>
+        <div class="mp-slider-box">
+          <div class="mp-sl-row"><span>真机实训与仿真数据量</span><strong id="mpLblData">120 万条</strong></div>
+          <input type="range" id="mpSlData" min="10" max="500" step="10" value="120" class="mp-range mp-range-gold" />
+        </div>
+
+        <div class="mp-unlock-title">商业闭环解锁临界点（随成本下探实时点亮）</div>
+        <div class="mp-unlock-grid" id="mpUnlockGrid"></div>
+      </div>
+
+      <div class="mp-card">
+        <div class="mp-section-title" style="margin:0 0 8px">📰 人民日报金句摘编（点击一键复制）</div>
+        <div id="mpQuotesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3：思政翻牌快测 & 现场投票共振 -->
+    <section class="mp-panel" id="mp-quiz">
+      <div class="mp-card">
+        <div class="mp-section-title" style="margin:0 0 4px">📊 课堂观点共振投票</div>
+        <p class="mp-sub-hint">点击选出你最期待具身智能率先赋能的领域（连入局域网将实时同步至讲台大屏）：</p>
+        <div class="mp-poll-list" id="mpPollList"></div>
+      </div>
+
+      <div class="mp-section-title">💡 权威冷知识翻牌解密（点击卡片翻转）</div>
+      <div class="mp-flip-stack" id="mpQuizStack"></div>
+    </section>
+
+    <!-- TAB 4：定制北邮青年新质生产力践行海报 -->
+    <section class="mp-panel" id="mp-card">
+      <div class="mp-card">
+        <div class="mp-section-title" style="margin:0 0 8px">🎓 定制你的北邮青年践行海报</div>
+        <label class="mp-label">你的署名 / 昵称</label>
+        <input type="text" id="mpInputName" class="mp-input" value="北邮新质青年" maxlength="16" />
+
+        <label class="mp-label">所在学院 / 学科方向</label>
+        <select id="mpSelectCollege" class="mp-select"></select>
+
+        <label class="mp-label">选择你的报国践行方向</label>
+        <div class="mp-pledge-list" id="mpPledgeList"></div>
+
+        <button class="mp-save-btn" id="mpBtnSaveCard">💾 一键保存高清践行海报（PNG）</button>
+      </div>
+
+      <div class="mp-poster-wrap">
+        <canvas id="mpPosterCanvas" width="900" height="1320" class="mp-poster-canvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- 微信小程序风格悬浮底部导航栏 -->
+  <nav class="mp-tabbar" aria-label="手机端导航">
+    <button class="mp-tab active" data-tab="sim"><span class="mp-t-ico">🤖</span><span>掌上控机</span></button>
+    <button class="mp-tab" data-tab="roi"><span class="mp-t-ico">🎛️</span><span>滑动算账</span></button>
+    <button class="mp-tab" data-tab="quiz"><span class="mp-t-ico">🗳️</span><span>快测投票</span></button>
+    <button class="mp-tab" data-tab="card"><span class="mp-t-ico">🎓</span><span>青年海报</span></button>
+  </nav>
+
+  <div class="mp-toast" id="mpToast"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/mobile.js"></script>
+</body>
+</html>

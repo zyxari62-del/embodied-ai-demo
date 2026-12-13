@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>智联物界 · 强国新质 | 中国式现代化×具身智能双屏交互沙盘</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- 顶部红蓝双色饰带 -->
+  <div class="top-ribbon" aria-hidden="true">
+    <div class="ribbon-red"></div>
+    <div class="ribbon-navy"></div>
+  </div>
+
+  <!-- 顶部一体化悬浮指挥栏 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-title">智联物界 · 强国新质</h1>
+            <span class="brand-pill">人民日报主线 · 双屏交互沙盘</span>
+          </div>
+          <p class="brand-sub">中国式现代化 × 具身智能 · 科创产创深度融合实时推演中枢</p>
+        </div>
+      </div>
+
+      <!-- 四大纯交互核心导航 -->
+      <nav class="desktop-nav" aria-label="核心交互模块">
+        <button class="nav-btn active" data-tab="sim">
+          <span class="nav-num">01</span>
+          <span class="nav-label">物理仿真沙盘</span>
+        </button>
+        <button class="nav-btn" data-tab="roi">
+          <span class="nav-num">02</span>
+          <span class="nav-label">降本与ROI推演</span>
+        </button>
+        <button class="nav-btn" data-tab="theory">
+          <span class="nav-num">03</span>
+          <span class="nav-label">理论·逻辑罗盘</span>
+        </button>
+        <button class="nav-btn" data-tab="sync">
+          <span class="nav-num">04</span>
+          <span class="nav-label">扫码互动·践行卡</span>
+        </button>
+      </nav>
+
+      <!-- 右侧快捷操作 -->
+      <div class="header-actions">
+        <button class="action-btn action-btn-qr" id="btnOpenQr" title="弹出手机扫码进入专属互动端二维码">
+          <span class="action-ico">📱</span>
+          <span class="action-txt">手机扫码</span>
+        </button>
+        <button class="action-btn" id="btnArchiveCharts" title="按需查阅6张4K调研原图附录">
+          <span class="action-ico">📑</span>
+          <span class="action-txt">4K原图附录</span>
+        </button>
+        <button class="action-btn action-btn-primary" id="btnFullscreen" title="全屏演播模式（快捷键 F）">
+          <span class="action-ico">⛶</span>
+          <span class="action-txt">全屏</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ===========================================================
+         TAB 1：物理仿真沙盘（默认首屏：可亲手操控的 60fps 具身智能实验台）
+         =========================================================== -->
+    <section class="tab-panel active" id="panel-sim">
+      <div class="panel-hero">
+        <div class="hero-left">
+          <span class="chapter-tag tag-red">实时互动演练 · 人工智能穿透物理世界</span>
+          <h2 class="hero-title">亲手指挥具身智能体：实景体验自主避障、数据回流与北邮科研赋能</h2>
+          <p class="hero-desc">点击画布任意位置或下方任务下达指令，可注入突发干扰并开启“传统刚性机器人对比”，直观见证新质生产力的代际跃迁。</p>
+        </div>
+        <div class="hero-right">
+          <div class="live-status-pill" id="liveSyncBadge">
+            <span class="pulse-dot"></span>
+            <span id="liveSyncText">本地仿真引擎运行中</span>
+          </div>
+          <a class="ctrl-pill" href="mobile.html" target="_blank" rel="noopener">📱 预览手机扫码端 ↗</a>
+        </div>
+      </div>
+
+      <!-- 4大场景快速切换条 -->
+      <div class="scenario-strip" id="simScenarioTabs"></div>
+
+      <!-- 主仿真双栏布局：左为深空交互画布，右为遥测+北邮科研支撑 -->
+      <div class="sim-workspace">
+        <div class="sim-stage-shell">
+          <div class="sim-stage-bar">
+            <div class="sim-stage-meta">
+              <span class="stage-pill-theory" id="simTheoryTag">新质生产力</span>
+              <span class="stage-mission-status" id="simStatusLabel">待命：点击画布或选择任务启动</span>
+            </div>
+            <div class="sim-stage-ctrls">
+              <button class="stage-btn stage-btn-warn" id="btnInjectDisturb">⚡ 注入突发干扰</button>
+              <button class="stage-btn" id="btnCompareLegacy">🔀 对比传统刚性机</button>
+              <button class="stage-btn stage-btn-ghost" id="btnResetSim">↺ 重置障碍</button>
+            </div>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="simCanvas" width="680" height="372"></canvas>
+            <div class="canvas-hint-tag">💡 提示：直接点击画面任意空白处，机器人将实时重新规划轨迹前往执行</div>
+          </div>
+
+          <!-- 任务派发按钮行 -->
+          <div class="mission-dock">
+            <span class="dock-label">派发实景任务：</span>
+            <div class="mission-btns" id="simMissionBtns"></div>
+            <button class="dock-auto-btn active" id="btnAutoMission">⏸ 暂停巡航</button>
+          </div>
+        </div>
+
+        <!-- 右侧实时遥测 + 北邮科研卡片 -->
+        <aside class="sim-side">
+          <div class="glass-dark-card telemetry-card">
+            <div class="side-kicker">数字世界 ➔ 具身枢纽 ➔ 物理世界 · 实时遥测</div>
+            <div class="tele-grid">
+              <div class="tele-item">
+                <span class="tele-k">大脑决策引擎</span>
+                <strong class="tele-v tele-v-sm" id="teleBrain">-</strong>
+              </div>
+              <div class="tele-item">
+                <span class="tele-k">端到端控制时延</span>
+                <strong class="tele-v tele-cyan" id="teleLatency">-</strong>
+              </div>
+              <div class="tele-item">
+                <span class="tele-k">物理执行精度</span>
+                <strong class="tele-v tele-v-sm" id="telePrecision">-</strong>
+              </div>
+              <div class="tele-item">
+                <span class="tele-k">安全避障 / 完成任务</span>
+                <strong class="tele-v tele-gold" id="teleCounter">0 次 / 0 项</strong>
+              </div>
+            </div>
+            <div class="backflow-bar">
+              <span>🔄 真机数据回流飞轮：</span>
+              <strong id="teleBackflow">-</strong>
+            </div>
+          </div>
+
+          <div class="info-card bupt-focus-card">
+            <div class="card-head">
+              <span class="card-bar bar-gold"></span>
+              <h3>🎓 北邮特色科研支撑</h3>
+            </div>
+            <div class="bupt-lab-title" id="simLabTitle"></div>
+            <div class="bupt-lab-dept" id="simLabDept"></div>
+            <p class="bupt-lab-desc" id="simLabDetail"></p>
+            <div class="bupt-challenge-box">
+              <strong>⚖️ 攻关短板与路径：</strong>
+              <span id="simLabChallenge"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         TAB 2：降本与ROI推演（原生SVG动态图表 + What-If可调参沙盘）
+         =========================================================== -->
+    <section class="tab-panel" id="panel-roi">
+      <div class="panel-hero">
+        <div class="hero-left">
+          <span class="chapter-tag tag-blue">动态数据看板 × 科创产创融合经济推演</span>
+          <h2 class="hero-title">拖滑块算清“经济账”：国产化与量产如何引爆万亿级新质生产力？</h2>
+          <p class="hero-desc">左侧告别静态图片，用原生交互 SVG 探索国家统计局/IFR/国研中心硬数据；右侧亲手拖动产业参数，实时推演 BOM 降本与回本临界点。</p>
+        </div>
+        <div class="hero-right">
+          <div class="preset-group">
+            <button class="preset-btn" data-preset="2025">2025 现状基线</button>
+            <button class="preset-btn active" data-preset="2026">2026 商用起跳</button>
+            <button class="preset-btn" data-preset="2030">2030 全面可控</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="roi-workspace">
+        <!-- 左半部：原生动态交互 SVG 权威图表引擎 -->
+        <div class="info-card chart-engine-card">
+          <div class="engine-head">
+            <div class="engine-tabs" id="chartViewTabs">
+              <button class="eng-tab active" data-view="rdAndAi">研发与AI双跃升</button>
+              <button class="eng-tab" data-view="robotAndDensity">产量与全球密度PK</button>
+              <button class="eng-tab" data-view="marketOutlook">2024–2035多口径前景</button>
+            </div>
+          </div>
+
+          <div class="svg-chart-stage" id="svgChartStage"></div>
+
+          <div class="chart-hover-bar" id="chartHoverBar">
+            悬停或点击图表任意柱体/国家条，即可查看精确对比数值与权威解读
+          </div>
+
+          <ul class="engine-highlights" id="engineHighlights"></ul>
+          <div class="engine-source" id="engineSource"></div>
+        </div>
+
+        <!-- 右半部：科创×产创 What-If 降本与ROI交互推演器 -->
+        <div class="info-card whatif-card">
+          <div class="card-head">
+            <span class="card-bar bar-red"></span>
+            <h3>🎛️ 科创 × 产创融合推演器（拖动滑块实时重算）</h3>
+          </div>
+
+          <!-- 3 根实体参数滑块 -->
+          <div class="slider-stack">
+            <div class="slider-item">
+              <div class="sl-top">
+                <label for="slLocal">核心部件国产化率（电机/减速器/丝杠/六维力）</label>
+                <strong class="sl-val" id="valLocal">62%</strong>
+              </div>
+              <input type="range" id="slLocal" min="45" max="95" step="1" value="62" class="custom-range" />
+            </div>
+
+            <div class="slider-item">
+              <div class="sl-top">
+                <label for="slVolume">国内人形/具身年量产交付规模</label>
+                <strong class="sl-val" id="valVolume">10 万台</strong>
+              </div>
+              <input type="range" id="slVolume" min="1" max="50" step="1" value="10" class="custom-range range-teal" />
+            </div>
+
+            <div class="slider-item">
+              <div class="sl-top">
+                <label for="slData">真机实训 + 仿真世界模型数据量</label>
+                <strong class="sl-val" id="valData">120 万条</strong>
+              </div>
+              <input type="range" id="slData" min="10" max="500" step="10" value="120" class="custom-range range-gold" />
+            </div>
+          </div>
+
+          <!-- 动态计算结果 KPI + 动态 SVG 环形 BOM 图 -->
+          <div class="whatif-output">
+            <div class="bom-donut-wrap">
+              <svg id="bomDonutSvg" viewBox="0 0 210 210" class="bom-svg"></svg>
+              <div class="bom-legend" id="bomLegend"></div>
+            </div>
+
+            <div class="roi-metrics">
+              <div class="roi-kpi-box">
+                <span>推演单台整机成本</span>
+                <strong id="outUnitCost">¥ 21.8 万</strong>
+                <em id="outCostDrop">较海外同类低 42%</em>
+              </div>
+              <div class="roi-kpi-box roi-kpi-teal">
+                <span>工业产线回本周期 (ROI)</span>
+                <strong id="outRoiYears">1.9 年</strong>
+                <em id="outGenScore">跨场景泛化成功率 81%</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- 经济可行性解锁矩阵 -->
+          <div class="unlock-section">
+            <div class="unlock-head">商业闭环自动解锁状态（随整机成本下探实时点亮）</div>
+            <div class="unlock-grid" id="unlockGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         TAB 3：理论·逻辑罗盘（人民日报主线动态映射 + 3D翻牌解密）
+         =========================================================== -->
+    <section class="tab-panel" id="panel-theory">
+      <div class="panel-hero">
+        <div class="hero-left">
+          <span class="chapter-tag tag-blue">理论溯源 · 《人民日报》核心观点动态映射</span>
+          <h2 class="hero-title">从四大理论维度出发，为何中国式现代化必然指向具身智能？</h2>
+          <p class="hero-desc">点击任意理论节点点亮双向逻辑光束，并可在下方翻开 3 张交互式权威数据解密卡进行现场快问快答。</p>
+        </div>
+        <div class="hero-right">
+          <button class="ctrl-pill" id="btnAutoTheory">▶ 自动巡航演示</button>
+        </div>
+      </div>
+
+      <div class="compass-shell">
+        <div class="compass-col" id="theoryLeftCol"></div>
+        <div class="compass-bridge" aria-hidden="true">
+          <svg id="compassSvg" class="compass-svg" viewBox="0 0 220 390" preserveAspectRatio="none"></svg>
+          <div class="bridge-center-pill">
+            <span class="bridge-kicker">人民日报主线</span>
+            <strong>深度融合<br/>新质生产力</strong>
+          </div>
+        </div>
+        <div class="compass-col" id="theoryRightCol"></div>
+      </div>
+
+      <div class="theory-detail-grid" id="theoryDetailGrid"></div>
+
+      <!-- 3D 交互翻牌解密卡 -->
+      <div class="quiz-section">
+        <div class="section-mini-head">
+          <h3><span class="card-bar bar-gold"></span> 现场互动快问快答：点击卡片 180° 翻转揭晓权威实证</h3>
+          <span class="mini-hint">可用于与台下听众/评委 10 秒破冰互动</span>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         TAB 4：扫码互动·青年践行（真二维码生成 + 实时观点共振 + 践行卡）
+         =========================================================== -->
+    <section class="tab-panel" id="panel-sync">
+      <div class="panel-hero">
+        <div class="hero-left">
+          <span class="chapter-tag tag-navy">双屏实时联动 · 手机扫码互动 × 青年报国践行卡</span>
+          <h2 class="hero-title">扫码进入专属手机端：全场观点实时共振，定制北邮青年新质践行海报</h2>
+          <p class="hero-desc">内置 100% 离线 ISO 标准真二维码引擎；支持粘贴公网/局域网地址实时重绘，并一键下载高清扫码贴纸直接插入 PPT！</p>
+        </div>
+      </div>
+
+      <div class="sync-workspace">
+        <!-- 左列：真二维码控制台 + 全场观点共振实时柱图 -->
+        <div class="sync-left-stack">
+          <div class="info-card qr-hub-card">
+            <div class="card-head">
+              <span class="card-bar bar-red"></span>
+              <h3>📱 手机扫码进入专属轻应用（mobile.html）</h3>
+            </div>
+            <div class="qr-hub-body">
+              <div class="qr-canvas-frame">
+                <canvas id="inlineQrCanvas" width="240" height="240"></canvas>
+                <span class="qr-caption">微信 / 手机相机扫码直达</span>
+              </div>
+              <div class="qr-controls">
+                <label class="form-label">扫码目标链接（已自动适配当前环境，也可粘贴公网部署网址）</label>
+                <div class="url-row">
+                  <input type="text" id="qrUrlInput" class="form-input" />
+                  <button class="mini-dark-btn" id="btnApplyQrUrl">更新码</button>
+                </div>
+                <div class="qr-action-row">
+                  <button class="ctrl-pill ctrl-pill-red" id="btnDownloadQrPoster">💾 下载PPT扫码贴纸 PNG</button>
+                  <a class="ctrl-pill" id="btnOpenMobileDirect" href="mobile.html" target="_blank" rel="noopener">↗ 本机打开手机端</a>
+                </div>
+                <p class="qr-note" id="qrEnvHint">
+                  提示：运行 <code>启动演示与手机联动服务.py</code> 后将自动切换为教室局域网 IP，同一 Wi-Fi 下手机扫码可实时联动大屏！
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card poll-card">
+            <div class="card-head">
+              <span class="card-bar bar-teal"></span>
+              <h3>📊 现场观点共振：你最期待具身智能率先赋能哪个领域？</h3>
+              <span class="poll-total-badge" id="pollTotalBadge">共 77 票</span>
+            </div>
+            <p class="poll-sub">手机扫码投票后大屏自动实时刷新（演示时也可直接点击下方任一选项现场投一票）：</p>
+            <div class="poll-bars" id="pollBars"></div>
+          </div>
+        </div>
+
+        <!-- 右列：北邮青年践行卡生成器 -->
+        <div class="info-card pledge-studio">
+          <div class="card-head">
+            <span class="card-bar bar-gold"></span>
+            <h3>🎓 北邮青年 · 新质生产力践行卡实时定制</h3>
+          </div>
+          <div class="studio-layout">
+            <div class="studio-form">
+              <label class="form-label">践行青年署名</label>
+              <input type="text" id="inputName" class="form-input" value="北邮新质青年" maxlength="16" />
+
+              <label class="form-label">所在学院 / 学科方向</label>
+              <select id="selectCollege" class="form-select"></select>
+
+              <label class="form-label">选择报国践行方向</label>
+              <div class="pledge-options" id="pledgeOptions"></div>
+
+              <button class="download-card-btn" id="btnDownloadCard">💾 保存高清践行海报（PNG）</button>
+            </div>
+            <div class="studio-preview">
+              <canvas id="pledgeCanvas" width="900" height="1320" class="pledge-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手机端若直接误开 index.html 的友好底部导航 -->
+  <nav class="mobile-tabbar" aria-label="移动端快捷导航">
+    <button class="m-tab active" data-tab="sim"><span class="m-ico">🤖</span><span class="m-txt">仿真沙盘</span></button>
+    <button class="m-tab" data-tab="roi"><span class="m-ico">🎛️</span><span class="m-txt">降本推演</span></button>
+    <button class="m-tab" data-tab="theory"><span class="m-ico">🧭</span><span class="m-txt">理论罗盘</span></button>
+    <button class="m-tab" data-tab="sync"><span class="m-ico">📱</span><span class="m-txt">扫码践行</span></button>
+  </nav>
+
+  <!-- 弹窗 1：随时一键亮出的【大号手机扫码进入二维码】 -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="qr-dialog">
+      <div class="lightbox-top">
+        <div class="lb-meta">
+          <span class="lb-code">双屏联动</span>
+          <h3 class="lb-title">微信 / 手机相机扫码进入《智联物界》专属互动端</h3>
+        </div>
+        <button class="modal-close" id="btnCloseQr" title="关闭（ESC）">✕</button>
+      </div>
+      <div class="qr-dialog-body">
+        <canvas id="modalQrCanvas" width="320" height="320" class="modal-qr-canvas"></canvas>
+        <div class="modal-qr-url" id="modalQrUrlText"></div>
+        <p class="modal-qr-desc">扫码即可在手机端：<strong>掌上遥控具身机器人</strong> · <strong>滑动推演降本ROI</strong> · <strong>参与思政翻牌投票</strong> · <strong>生成北邮青年践行海报</strong></p>
+        <div class="modal-qr-btns">
+          <button class="ctrl-pill ctrl-pill-red" id="btnModalDownloadQr">💾 下载PPT高清扫码贴纸</button>
+          <a class="ctrl-pill" href="mobile.html" target="_blank" rel="noopener">📱 在当前设备直接打开手机端</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：按需查阅的 6 张 4K 调研原图附录 -->
+  <div class="modal-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <div class="lb-meta">
+          <span class="lb-code" id="archCode">图 1</span>
+          <h3 class="lb-title" id="archTitle">调研原图附录（4K超清备查）</h3>
+        </div>
+        <button class="modal-close" id="btnCloseArchive" title="关闭（ESC）">✕</button>
+      </div>
+      <div class="archive-pills" id="archivePills"></div>
+      <div class="lightbox-stage">
+        <button class="lb-arrow lb-prev" id="btnArchPrev" title="上一张（←）">‹</button>
+        <img id="archImg" src="" alt="4K调研原图附录" class="lb-img" />
+        <button class="lb-arrow lb-next" id="btnArchNext" title="下一张（→）">›</button>
+      </div>
+      <div class="lightbox-foot">
+        <p class="lb-source" id="archSource"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/qrcode.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
