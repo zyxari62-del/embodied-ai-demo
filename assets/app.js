@@ -986,12 +986,12 @@
   }
 
   function renderPollBars() {
-    const total = Object.values(state.pollCounts).reduce((a, b) => a + b, 0) || 1;
+    const total = Object.values(state.pollCounts).reduce((a, b) => a + b, 0);
     $("#pollTotalBadge").textContent = `共 ${total} 票`;
     $("#pollBars").innerHTML = D.pollTopics
       .map((t) => {
         const cnt = state.pollCounts[t.id] || 0;
-        const pct = Math.round((cnt / total) * 100);
+        const pct = total ? Math.round((cnt / total) * 100) : 0;
         return `
           <button class="poll-item" data-pid="${t.id}">
             <div class="poll-top"><span>${t.label}</span><span>${cnt} 票（${pct}%）</span></div>

@@ -277,11 +277,11 @@
   }
 
   function renderPoll() {
-    const total = Object.values(st.votes).reduce((a, b) => a + b, 0) || 1;
+    const total = Object.values(st.votes).reduce((a, b) => a + b, 0);
     $("#mpPollList").innerHTML = D.pollTopics
       .map((t) => {
         const cnt = st.votes[t.id] || 0;
-        const pct = Math.round((cnt / total) * 100);
+        const pct = total ? Math.round((cnt / total) * 100) : 0;
         return `
           <button class="mp-poll-btn" data-pid="${t.id}">
             <div class="mp-poll-top"><span>${t.label}</span><span>${pct}% (${cnt}票)</span></div>

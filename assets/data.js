@@ -295,10 +295,10 @@ window.APP_DATA = {
   ],
 
   pollTopics: [
-    { id: "v_ind", label: "柔性智能制造 · 升级中国工厂", color: "#C81D25", seed: 18 },
-    { id: "v_care", label: "智慧养老助残 · 温暖普惠民生", color: "#D4841A", seed: 24 },
-    { id: "v_sec", label: "高危应急替代 · 守牢物理安全", color: "#0D8A82", seed: 14 },
-    { id: "v_core", label: "攻克核心部件 · 科技自立自强", color: "#1B4965", seed: 21 }
+    { id: "v_ind", label: "柔性智能制造 · 升级中国工厂", color: "#C81D25", seed: 0 },
+    { id: "v_care", label: "智慧养老助残 · 温暖普惠民生", color: "#D4841A", seed: 0 },
+    { id: "v_sec", label: "高危应急替代 · 守牢物理安全", color: "#0D8A82", seed: 0 },
+    { id: "v_core", label: "攻克核心部件 · 科技自立自强", color: "#1B4965", seed: 0 }
   ],
 
   // ---------------------------------------------------------------
