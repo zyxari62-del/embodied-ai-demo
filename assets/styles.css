@@ -546,6 +546,12 @@ html, body {
   margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--teal);
   background: var(--tint-teal); padding: 3px 10px; border-radius: 999px;
 }
+.poll-reset-btn {
+  margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--text-muted);
+  background: var(--bg); border: 1px solid var(--border); padding: 3px 9px;
+  border-radius: 999px; cursor: pointer; font-family: var(--font); transition: all 0.15s;
+}
+.poll-reset-btn:hover { color: var(--red); border-color: var(--red); }
 .poll-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
 .poll-bars { display: flex; flex-direction: column; gap: 9px; }
 .poll-item {

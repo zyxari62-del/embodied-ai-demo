@@ -1015,10 +1015,21 @@
     }
   }
 
+  function resetPollCounts() {
+    D.pollTopics.forEach((t) => { state.pollCounts[t.id] = 0; });
+    renderPollBars();
+    showToast("✓ 投票结果已归零");
+    if (state.lanConnected) {
+      fetch("/api/reset_votes", { method: "POST" }).catch(() => {});
+    }
+  }
+
   function initSyncAndPledgeTab() {
     state.mobileUrl = detectDefaultMobileUrl();
     renderAllQrCodes();
     renderPollBars();
+    const resetBtn = $("#btnResetPoll");
+    if (resetBtn) resetBtn.addEventListener("click", resetPollCounts);
 
     $("#btnApplyQrUrl").addEventListener("click", () => {
       const val = $("#qrUrlInput").value.trim();
